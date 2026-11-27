@@ -1,5 +1,7 @@
 package tn.esprit.autoloc.service;
 
+import java.time.LocalDate;
+
 import tn.esprit.autoloc.domain.Reservation;
 
 import java.util.List;
@@ -16,4 +18,11 @@ public interface IReservationService {
     Reservation modifierReservation(Reservation reservation);
 
     void supprimerReservation(Long id);
+
+    // Scénario 14
+    List<Reservation> rechercherDateDebutApres(LocalDate date);
+
+    // Scénario 15
+    List<Reservation> rechercherDateFinAvant(LocalDate date);
+
 }

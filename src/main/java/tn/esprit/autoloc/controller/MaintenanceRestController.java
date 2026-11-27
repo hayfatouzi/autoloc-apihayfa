@@ -1,5 +1,9 @@
 package tn.esprit.autoloc.controller;
 
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
+import tn.esprit.autoloc.dto.MaintenanceRechercheDTO;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Maintenance;
@@ -48,4 +52,11 @@ public class MaintenanceRestController {
     public void removeMaintenance(@PathVariable Long id) {
         maintenanceService.supprimerMaintenance(id);
     }
+
+    // Scénario 16
+    @GetMapping("/date-fin-entre/{debut}/{fin}")
+    public List<MaintenanceRechercheDTO> rechercherDateFinEntre(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut, @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return maintenanceService.rechercherDateFinEntre(debut, fin).stream().map(MaintenanceRechercheDTO::fromEntity).toList();
+    }
+
 }

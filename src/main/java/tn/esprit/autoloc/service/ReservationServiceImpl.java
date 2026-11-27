@@ -1,5 +1,7 @@
 package tn.esprit.autoloc.service;
 
+import java.time.LocalDate;
+
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.repository.ReservationRepository;
@@ -40,4 +42,17 @@ public class ReservationServiceImpl implements IReservationService {
     public void supprimerReservation(Long id) {
         reservationRepository.deleteById(id);
     }
+
+    // Scénario 14
+    @Override
+    public List<Reservation> rechercherDateDebutApres(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
+    }
+
+    // Scénario 15
+    @Override
+    public List<Reservation> rechercherDateFinAvant(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date);
+    }
+
 }

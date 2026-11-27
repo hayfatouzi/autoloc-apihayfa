@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.repository.AgenceRepository;
@@ -40,4 +41,17 @@ public class AgenceServiceImpl implements IAgenceService {
     public void supprimerAgence(Long id) {
         agenceRepository.deleteById(id);
     }
+
+    // Scénario 4
+    @Override
+    public List<Agence> rechercherParVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    // Scénario 7
+    @Override
+    public List<Agence> rechercherNomTerminant(String texte) {
+        return agenceRepository.findByNomEndingWith(texte);
+    }
+
 }

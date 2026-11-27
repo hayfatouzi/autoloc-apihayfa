@@ -1,5 +1,9 @@
 package tn.esprit.autoloc.controller;
 
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
+import tn.esprit.autoloc.dto.ReservationRechercheDTO;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
@@ -48,4 +52,17 @@ public class ReservationRestController {
     public void removeReservation(@PathVariable Long id) {
         reservationService.supprimerReservation(id);
     }
+
+    // Scénario 14
+    @GetMapping("/date-debut-apres/{date}")
+    public List<ReservationRechercheDTO> rechercherDateDebutApres(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.rechercherDateDebutApres(date).stream().map(ReservationRechercheDTO::fromEntity).toList();
+    }
+
+    // Scénario 15
+    @GetMapping("/date-fin-avant/{date}")
+    public List<ReservationRechercheDTO> rechercherDateFinAvant(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.rechercherDateFinAvant(date).stream().map(ReservationRechercheDTO::fromEntity).toList();
+    }
+
 }

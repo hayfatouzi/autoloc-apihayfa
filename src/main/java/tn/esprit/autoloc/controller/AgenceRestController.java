@@ -1,6 +1,7 @@
 
 package tn.esprit.autoloc.controller;
 
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -86,4 +87,17 @@ public class AgenceRestController {
     public void removeAgence(@PathVariable Long id) {
         agenceService.supprimerAgence(id);
     }
+
+    // Scénario 4
+    @GetMapping("/rechercher-par-ville/{ville}")
+    public List<AgenceDTO> rechercherParVille(@PathVariable String ville) {
+        return agenceService.rechercherParVille(ville).stream().map(agenceMapper::toDto).toList();
+    }
+
+    // Scénario 7
+    @GetMapping("/nom-termine-par/{texte}")
+    public List<AgenceDTO> rechercherNomTerminant(@PathVariable String texte) {
+        return agenceService.rechercherNomTerminant(texte).stream().map(agenceMapper::toDto).toList();
+    }
+
 }
