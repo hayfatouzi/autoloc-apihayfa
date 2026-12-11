@@ -2,6 +2,8 @@ package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.StatutVehicule;
+import tn.esprit.autoloc.dto.VehiculeDTO;
+import tn.esprit.autoloc.dto.AgenceVehiculeCountDTO;
 import java.math.BigDecimal;
 
 import tn.esprit.autoloc.domain.Vehicule;
@@ -66,4 +68,12 @@ public interface IVehiculeService {
     // Scénario 18
     List<Vehicule> rechercherTarifDecroissant();
 
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
+
+    List<VehiculeDTO> getVehiculesDTOByAgence(Long idAgence);
+
+
+    List<Object[]> countVehiculesByAgence();
+
+    List<AgenceVehiculeCountDTO> countVehiculesByAgenceDTO();
 }

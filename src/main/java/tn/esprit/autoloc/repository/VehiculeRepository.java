@@ -7,7 +7,10 @@ import java.math.BigDecimal;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import tn.esprit.autoloc.domain.Vehicule;
-
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import tn.esprit.autoloc.dto.VehiculeDTO;
+import tn.esprit.autoloc.dto.AgenceVehiculeCountDTO;
 public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     // Scénario 1
@@ -49,4 +52,33 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
     // Scénario 18
     List<Vehicule> findAllByOrderByTarifJournalierDesc();
 
+    @Query("SELECT v FROM Vehicule v " +
+            "JOIN v.agence a " +
+            "WHERE a.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(
+            @Param("idAgence") Long idAgence);
+
+
+    @Query("SELECT new tn.esprit.autoloc.dto.VehiculeDTO(v.marque, v.modele) " +
+            "FROM Vehicule v " +
+            "JOIN v.agence a " +
+            "WHERE a.idAgence = :idAgence")
+    List<VehiculeDTO> getVehiculesDTOByAgence(
+            @Param("idAgence") Long idAgence);
+
+    @Query("""
+            SELECT a.idAgence, a.nom, COUNT(v)
+            FROM Agence a
+            LEFT JOIN a.vehicules v
+            GROUP BY a.idAgence, a.nom
+            """)
+    List<Object[]> countVehiculesByAgence();
+
+    @Query("""
+            SELECT new tn.esprit.autoloc.dto.AgenceVehiculeCountDTO(a.idAgence, a.nom, COUNT(v))
+            FROM Agence a
+            LEFT JOIN a.vehicules v
+            GROUP BY a.idAgence, a.nom
+            """)
+    List<AgenceVehiculeCountDTO> countVehiculesByAgenceDTO();
 }

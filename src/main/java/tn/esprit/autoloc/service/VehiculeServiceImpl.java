@@ -14,7 +14,8 @@ import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 import tn.esprit.autoloc.repository.AgenceRepository;
 import tn.esprit.autoloc.repository.EquipementRepository;
-
+import tn.esprit.autoloc.dto.VehiculeDTO;
+import tn.esprit.autoloc.dto.AgenceVehiculeCountDTO;
 import java.util.List;
 import java.util.Optional;
 
@@ -178,5 +179,24 @@ public class VehiculeServiceImpl implements IVehiculeService {
     public List<Vehicule> rechercherTarifDecroissant() {
         return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
 
+    @Override
+    public List<VehiculeDTO> getVehiculesDTOByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesDTOByAgence(idAgence);
+    }
+
+
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return vehiculeRepository.countVehiculesByAgence();
+    }
+
+    @Override
+    public List<AgenceVehiculeCountDTO> countVehiculesByAgenceDTO() {
+        return vehiculeRepository.countVehiculesByAgenceDTO();
+    }
 }

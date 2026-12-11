@@ -2,6 +2,8 @@ package tn.esprit.autoloc.controller;
 
 import java.time.LocalDate;
 import org.springframework.format.annotation.DateTimeFormat;
+import tn.esprit.autoloc.dto.ReservationDTO;
+import tn.esprit.autoloc.dto.ClientReservationCountDTO;
 import tn.esprit.autoloc.dto.ReservationRechercheDTO;
 
 import org.springframework.http.ResponseEntity;
@@ -65,4 +67,24 @@ public class ReservationRestController {
         return reservationService.rechercherDateFinAvant(date).stream().map(ReservationRechercheDTO::fromEntity).toList();
     }
 
+    @GetMapping("/jpql/client/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable("idClient") Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
+
+    @GetMapping("/dto/client/{idClient}")
+    public List<ReservationDTO> getReservationsDTOByClient(@PathVariable("idClient") Long idClient) {
+        return reservationService.getReservationsDTOByClient(idClient);
+    }
+
+
+    @GetMapping("/jpql/count-by-client")
+    public List<Object[]> countReservationsByClient() {
+        return reservationService.countReservationsByClient();
+    }
+
+    @GetMapping("/dto/count-by-client")
+    public List<ClientReservationCountDTO> countReservationsByClientDTO() {
+        return reservationService.countReservationsByClientDTO();
+    }
 }
